@@ -1,22 +1,28 @@
 class Flecha < Formula
-  desc "Flecha programming language, toolchain, and language server"
+  desc "Programming language, toolchain, and language server"
   homepage "https://github.com/segfaultcafe/flecha"
-  version "0.4.0"
   license "MIT"
 
-  on_macos do
-    if Hardware::CPU.arm?
+  on_arm do
+    on_macos do
       url "https://github.com/segfaultcafe/flecha/releases/download/v0.4.0/flecha-0.4.0-macos-arm64.tar.gz"
       sha256 "1c79fb14d76c3808d703df2fdf4de15efae28e1ebfc4042d5f9b47e8befcab3c"
-    else
+    end
+  end
+
+  on_intel do
+    on_macos do
       url "https://github.com/segfaultcafe/flecha/releases/download/v0.4.0/flecha-0.4.0-macos-x86_64.tar.gz"
       sha256 "27c2df65e0eb8e7625199cf2be385ce082a28f2639494024deaf733f73ad150f"
+    end
+
+    on_linux do
+      url "https://github.com/segfaultcafe/flecha/releases/download/v0.4.0/flecha-0.4.0-linux-x86_64.tar.gz"
+      sha256 "a05c0d8ea5bdb64d613597e3de1ba65374ab6032f82170ddc9b7f854e589da50"
     end
   end
 
   on_linux do
-    url "https://github.com/segfaultcafe/flecha/releases/download/v0.4.0/flecha-0.4.0-linux-x86_64.tar.gz"
-    sha256 "a05c0d8ea5bdb64d613597e3de1ba65374ab6032f82170ddc9b7f854e589da50"
     depends_on "llvm"
   end
 
