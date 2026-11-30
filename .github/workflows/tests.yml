@@ -1,0 +1,46 @@
+name: Test formula
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: formula-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x86-64
+            runner: ubuntu-24.04
+          - name: macOS x86-64
+            runner: macos-15-intel
+          - name: macOS arm64
+            runner: macos-15
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - name: Set up Homebrew and this tap
+        uses: Homebrew/actions/setup-homebrew@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # 2026.11.09.1
+        with:
+          core: true
+          cask: false
+
+      - name: Validate tap syntax
+        run: brew test-bot --only-tap-syntax
+
+      - name: Install Flecha
+        run: brew install --verbose flecha-lang/tap/flecha
+
+      - name: Test Flecha
+        run: brew test flecha-lang/tap/flecha

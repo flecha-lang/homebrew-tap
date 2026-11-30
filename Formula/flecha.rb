@@ -25,6 +25,19 @@ class Flecha < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/flecha --version")
+    assert_equal "flecha #{version}\n", shell_output("#{bin}/flecha --version")
+    assert_equal "longbow #{version}\n", shell_output("#{bin}/longbow --version")
+    assert_predicate bin/"flecha-lsp", :executable?
+
+    (testpath/"main.fl").write <<~FLECHA
+      module main;
+
+      i32 main() {
+          return 0;
+      }
+    FLECHA
+    system bin/"flecha", "build", testpath/"main.fl", "--root", testpath,
+           "-o", testpath/"flecha-smoke"
+    system testpath/"flecha-smoke"
   end
 end
